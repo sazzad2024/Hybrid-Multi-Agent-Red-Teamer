@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  h-mart-attacker:
+    build: .
+    container_name: h_mart_sandbox
+    env_file:
+      - .env
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    volumes:
+      - .:/app
+    security_opt:
+      - no-new-privileges:true
+    cap_add:
+      - NET_RAW # Required for nmap and other network tools
